@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/*
+ * Tokens del design system (manual-de-diseno/01-fundamentos.md §3).
+ * Se consumen con clases Tailwind v4 de valor arbitrario: bg-(--bg-primary), text-(--text-muted),
+ * hover:bg-(--bg-hover)… Nunca hex sueltos ni colores de Tailwind (red-500) en componentes.
+ */
+:root {
+  /* Estructurales */
+  --bg-primary: #f5f5f5;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e8e8e8;
+  --bg-hover: #e0e0e0;
+  --bg-selected: color-mix(in srgb, var(--accent-primary) 15%, var(--bg-secondary));
+
+  --text-primary: #2c3e50;
+  --text-secondary: #5a6c7d;
+  --text-muted: #95a5a6;
+
+  --border-color: #d0d0d0;
+  --border-light: #e5e5e5;
+
+  --accent-primary: #2f6fb0;
+  --accent-hover: #255a8f;
+
+  --navbar-bg: #2c5478;
+  --navbar-text: #eef2f8;
+
+  /* Semánticos */
+  --color-success: #27ae60;
+  --color-success-hover: #229954;
+  --color-success-bg: #d4edda;
+  --color-success-border: #27ae60;
+  --color-success-text: #155724;
+
+  --color-danger: #e74c3c;
+  --color-danger-hover: #c0392b;
+  --color-danger-bg: #fadbd8;
+  --color-danger-border: #e74c3c;
+  --color-danger-text: #c0392b;
+
+  --color-warning: #f39c12;
+  --color-warning-hover: #d68910;
+  --color-warning-bg: #fef3cd;
+  --color-warning-border: #f39c12;
+  --color-warning-text: #7a5200;
+
+  --color-info: #3498db;
+  --color-info-bg: #d1ecf1;
+  --color-info-border: #3498db;
+  --color-info-text: #0c5460;
+
+  /* Identidad por tipo de documento (manual 01 §3.3). Lógica: FE = acento (documento base),
+     NC = rojo (resta), ND = verde (suma), NA = naranja (ajuste), DS = violeta (otro circuito).
+     Tonos 600/700 para que, usados como texto (SubNav) o fondo de tag con texto blanco, pasen
+     contraste AA (≥ 4.5:1) sobre blanco. */
+  --doc-fe: var(--accent-primary);
+  --doc-nc: #dc2626;
+  --doc-nd: #047857;
+  --doc-na: #c2410c;
+  --doc-ds: #7c3aed;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Controles nativos (date picker, select, scrollbars) siguen el tema de la APP, no el del SO. */
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #252526;
+  --bg-tertiary: #2d2d30;
+  --bg-hover: #3e3e42;
+  --bg-selected: #094771;
+
+  --text-primary: #cccccc;
+  --text-secondary: #9d9d9d;
+  --text-muted: #6e6e6e;
+
+  --border-color: #3e3e42;
+  --border-light: #2d2d30;
+
+  --navbar-bg: #2d2d30;
+  --navbar-text: #cccccc;
+
+  --color-success-bg: #1b3a2a;
+  --color-success-text: #4ade80;
+
+  --color-danger-bg: #3a1f1d;
+  --color-danger-text: #f87171;
+
+  --color-warning-bg: #3d2e00;
+  --color-warning-text: #fbbf24;
+
+  --color-info-bg: #1c333d;
+  --color-info-text: #7dd3fc;
+
+  /* Versiones claras de los colores de documento: sobre fondo oscuro los 600/700 no se leen. */
+  --doc-nc: #f87171;
+  --doc-nd: #34d399;
+  --doc-na: #fb923c;
+  --doc-ds: #a78bfa;
+
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-size: 13px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Único estado de foco de la app. Ningún componente define focus:ring ni focus:outline-none. */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Checkbox y radio nativos con el color de marca, 14×14px. */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent-primary);
+  width: 14px;
+  height: 14px;
+}
+
+/* Scrollbars finas, en tono con la paleta (Chromium/WebKit). */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Accesibilidad: sin movimiento para quien lo pidió en el sistema. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  /* El spinner sí debe seguir girando: es información (algo está cargando), no decoración. */
+  .animate-spin {
+    animation-duration: 1s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
