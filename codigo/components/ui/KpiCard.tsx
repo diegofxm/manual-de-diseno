@@ -21,7 +21,7 @@ interface KpiCardProps {
 // Manual 04 §24. Fila de 4: <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">.
 export function KpiCard({ label, value, icon, trend, detail, valueTone, mono }: KpiCardProps) {
   const valueColor =
-    valueTone === "danger" ? "text-(--color-danger-text)" : valueTone === "success" ? "text-(--color-success-text)" : "text-(--text-primary)";
+    valueTone === "danger" ? "text-(--color-danger-text)" : valueTone === "success" ? "text-(--color-success-text)" : "text-(--text-figure)";
   return (
     <Card className="p-4">
       <div className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-(--text-muted)">
@@ -54,7 +54,7 @@ export function ShortcutCard({ title, value, caption, valueTone, newLabel, onNew
   return (
     <Card className="flex flex-col p-4">
       <div className="text-xs font-semibold text-(--text-primary)">{title}</div>
-      <div className={`mt-2 text-lg font-bold tabular-nums ${valueTone === "danger" ? "text-(--color-danger-text)" : "text-(--text-primary)"}`}>{value}</div>
+      <div className={`mt-2 text-lg font-bold tabular-nums ${valueTone === "danger" ? "text-(--color-danger-text)" : "text-(--text-figure)"}`}>{value}</div>
       <span className="mt-0.5 text-xs text-(--text-muted)">{caption}</span>
       <div
         className={`mt-3 flex flex-1 items-end gap-2 border-t border-(--border-light) pt-2 text-xs ${onNew ? "justify-between" : "justify-end"}`}

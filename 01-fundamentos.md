@@ -31,20 +31,42 @@
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
-| `--bg-primary` | `#f5f5f5` | `#1e1e1e` | Fondo de la app (`body`, `<main>`), fondo de inputs, filas pares de tabla |
+| `--bg-primary` | `#f4f6f9` | `#1e1e1e` | Fondo de la app (`body`, `<main>`), fondo de inputs, filas pares de tabla |
 | `--bg-secondary` | `#ffffff` | `#252526` | Tarjetas, sidebar, subnav, dropdowns, modales, filas impares |
-| `--bg-tertiary` | `#e8e8e8` | `#2d2d30` | Cabecera de tabla, botón secundario, chips/tags neutros |
-| `--bg-hover` | `#e0e0e0` | `#3e3e42` | Hover genérico (filas, ítems, botones ghost/icon) |
+| `--bg-tertiary` | `#e9edf2` | `#2d2d30` | Cabecera de tabla, botón secundario, chips/tags neutros |
+| `--bg-hover` | `#e1e7ee` | `#3e3e42` | Hover genérico (filas, ítems, botones ghost/icon) |
 | `--bg-selected` | `color-mix(in srgb, var(--accent-primary) 15%, var(--bg-secondary))` | `#094771` | Ítem activo del sidebar, chip seleccionado, fila seleccionada |
-| `--text-primary` | `#2c3e50` | `#cccccc` | Texto principal, valores |
-| `--text-secondary` | `#5a6c7d` | `#9d9d9d` | Labels, texto de apoyo, celdas secundarias |
-| `--text-muted` | `#95a5a6` | `#6e6e6e` | Hints, placeholders, íconos inactivos, "—" |
-| `--border-color` | `#d0d0d0` | `#3e3e42` | Borde estándar (tarjetas, inputs, tablas) |
-| `--border-light` | `#e5e5e5` | `#2d2d30` | Divisores internos (header de tarjeta, filas, menús) |
+| `--text-primary` | `#1f2d3d` | `#cccccc` | Texto principal, valores |
+| `--text-secondary` | `#52606d` | `#9d9d9d` | Labels, texto de apoyo, celdas secundarias |
+| `--text-muted` | `#8a97a6` | `#6e6e6e` | Hints, placeholders, íconos inactivos, "—" |
+| `--text-figure` | `#2c3e50` | `#cccccc` | Cifras grandes de las tarjetas (`KpiCard`): más suaves que el texto, para que los dígitos grandes en negrita no pesen |
+| `--border-color` | `#d9e0e8` | `#3e3e42` | Borde estándar (tarjetas, inputs, tablas) |
+| `--border-light` | `#e8edf2` | `#2d2d30` | Divisores internos (header de tarjeta, filas, menús) |
 | `--accent-primary` | `#2f6fb0` | igual | Acción primaria, links, foco, ítem activo |
 | `--accent-hover` | `#255a8f` | igual | Hover del acento |
 | `--navbar-bg` | `#2c5478` | `#2d2d30` | Fondo del Navbar |
 | `--navbar-text` | `#eef2f8` | `#cccccc` | Texto/íconos del Navbar |
+
+Gama clara **"azul acero"** (decisión del dueño, 2026-11-27): los fondos, bordes y textos tiran
+al azul del Navbar en lugar de un gris puro; las cifras grandes de las tarjetas usan el gris
+pizarra anterior, más suave (`--text-figure`), porque en tamaño grande el texto principal se
+veía demasiado oscuro. Los valores de la tabla son los del
+portal.
+
+**Back office: gama "grafito".** El back office pone `data-palette="graphite"` en su `<html>` y
+cambia estos tokens (solo en claro; los textos son los mismos del portal), para que el equipo
+nunca lo confunda con el portal; su favicon también es grafito:
+
+| Token | Grafito |
+|---|---|
+| `--navbar-bg`, `--brand-mark` | `#111827` |
+| `--navbar-text` | `#f3f4f6` |
+| `--accent-primary` / `--accent-hover` | `#2563eb` / `#1d4ed8` |
+| `--bg-primary` / `--bg-tertiary` / `--bg-hover` | `#f6f7f9` / `#eceef2` / `#e3e6eb` |
+| `--border-color` / `--border-light` | `#e5e7eb` / `#f1f2f4` |
+
+Otras cuatro gamas (índigo profundo, azul eléctrico, verde azulado, violeta) están en la rama
+`try/favicon-brand` para cuando cada persona pueda elegir; ver `docs/design/brand-history/`.
 
 `--bg-selected` en claro se **deriva** del acento (15% acento sobre blanco = `#e0e9f3`): si el
 proyecto destino cambia el acento, la selección lo sigue sola.
@@ -84,8 +106,9 @@ Lógica: el color dice **qué hace el documento sobre el saldo**.
 
 - Los tonos claros (600/700) pasan contraste AA (≥ 4.5:1) como texto sobre blanco; en oscuro se usan
   los tonos 300/400 por la misma razón. Por eso son tokens que cambian con el tema.
-- Uso: subrayado y texto de la pestaña activa del SubNav, `Tag` de tipo (`NC`, `ND`…, en estilo
-  *tinte*: texto del color sobre un fondo del 15% de ese color), series y leyendas de gráficas.
+- Uso: `Tag` de tipo (`NC`, `ND`…, en estilo *tinte*: texto del color sobre un fondo del 15% de
+  ese color), series y leyendas de gráficas. Las pestañas del SubNav van siempre con
+  `--accent-primary`, como todas las pestañas (decisión del dueño, 2026-11-27).
 - **Nunca** como fondo de un botón (los CTA siempre son `--accent-primary`) ni para estados: que una
   NC sea roja no significa "error"; el estado de la NC lo dice su `StatusPill`.
 - Bloque **de ejemplo** del dominio facturación: en otro dominio se reemplaza por sus categorías, o se omite.
