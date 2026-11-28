@@ -26,6 +26,10 @@
 
   --navbar-bg: #2c5478;
   --navbar-text: #eef2f8;
+  /* The brand mark (BrandLogo): a tile in the navbar's color, white ring and white C. */
+  --brand-mark: #2c5478;
+  --brand-mark-ink: #ffffff;
+  --brand-mark-ring: #ffffff;
 
   /* Semánticos */
   --color-success: #27ae60;

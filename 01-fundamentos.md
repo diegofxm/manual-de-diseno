@@ -323,23 +323,22 @@ Los de Tailwind por defecto: `sm` 640px, `md` 768px, `lg` 1024px.
 
 ## 12. Marca y logo (`frontend/public`)
 
-Hay dos SVG en `public/` y un componente en línea. **Los tres usan exactamente la misma geometría**
-(un documento con esquina doblada y las letras "CO"; los trazados de las letras son idénticos punto
-por punto, viewBox `0 0 693.33 853.33`, proporción ≈ 0.81:1).
+La marca es el dibujo del dueño (2026-11-27): un **cuadro de esquinas redondeadas con una C
+blanca**. Las marcas anteriores (el documento con "CO" y el favicon de dos azules) están guardadas
+en `docs/design/brand-history/` de cofacture-platform.
 
-| Archivo | Estilo | Colores | Uso |
-|---|---|---|---|
-| `public/favicon.svg` | Relleno a dos tonos | `#00247B` (contorno), `#0087D1` (cuerpo y esquina), `#FEFEFE` (letras) | Ícono de pestaña (`<link rel="icon">`) |
-| `public/logo.svg` | Monocromo, contorno calado | `#ECF0F1` fijo | Era el logo del Navbar (`<img>`) |
-| `CofactureLogo.tsx` | Mismo trazado que `logo.svg` | `fill="currentColor"` | Pantallas de auth (en azul acento) |
+| Pieza | Dónde | Cómo se ve |
+|---|---|---|
+| `BrandLogo` | Navbar y pantallas de acceso (login, registro, invitación…) | Cuadro en `--brand-mark` (el color del Navbar), **borde blanco de 1,5 px** (`--brand-mark-ring`) y C blanca (`--brand-mark-ink`) |
+| `public/favicon.svg` del portal | Pestaña del navegador | Cuadro lleno en azul acero `#2c5478` y C blanca, **sin borde** |
+| `public/favicon.svg` del back office | Pestaña del navegador | Cuadro lleno en grafito `#111827` y C blanca, **sin borde** |
 
-Norma unificada (el porqué en el anexo, punto 33):
-- **Un solo componente `BrandLogo`** (`codigo/components/brand/BrandLogo.tsx`) con `currentColor`,
-  usado en Navbar (hereda `--navbar-text`) y en auth (con `text-(--accent-primary)`). Así el logo
-  siempre tiene el mismo color que el texto que lo acompaña, en ambos temas.
+Norma:
+- **El borde blanco es solo del logo del Navbar:** sin él, el cuadro se perdería sobre una barra
+  de su mismo color. El favicon nunca lleva borde: es el cuadro lleno con el color de cada
+  aplicación, para distinguir las pestañas del portal y del back office.
+- **Un solo componente `BrandLogo`** (`codigo/components/brand/BrandLogo.tsx`), con los colores de
+  los tokens `--brand-mark*`, que cada gama cambia (grafito en el back office).
 - **Lockup único**: ícono `h-5 w-5` (20px de alto) + `gap-2` (8px) + palabra de marca
   `text-base font-semibold` (16px, 600) en minúsculas. Mismo tamaño y peso en Navbar, login,
   registro, recuperación, invitación y configurar contraseña.
-- `favicon.svg` conserva sus dos azules de marca (solo vive en la pestaña del navegador).
-- En el proyecto destino se reemplaza el `path` por el logo propio manteniendo `fill="currentColor"`
-  y el mismo lockup.
