@@ -31,27 +31,31 @@
 
 | Token | Claro | Oscuro | Uso |
 |---|---|---|---|
-| `--bg-primary` | `#f4f6f9` | `#1e1e1e` | Fondo de la app (`body`, `<main>`), fondo de inputs, filas pares de tabla |
+| `--bg-primary` | `#f2f5fa` | `#1e1e1e` | Fondo de la app (`body`, `<main>`), fondo de inputs, filas pares de tabla |
 | `--bg-secondary` | `#ffffff` | `#252526` | Tarjetas, sidebar, subnav, dropdowns, modales, filas impares |
-| `--bg-tertiary` | `#e9edf2` | `#2d2d30` | Cabecera de tabla, botón secundario, chips/tags neutros |
-| `--bg-hover` | `#e1e7ee` | `#3e3e42` | Hover genérico (filas, ítems, botones ghost/icon) |
+| `--bg-tertiary` | `#e5ebf4` | `#2d2d30` | Cabecera de tabla, botón secundario, chips/tags neutros |
+| `--bg-hover` | `#dae2ef` | `#3e3e42` | Hover genérico (filas, ítems, botones ghost/icon) |
 | `--bg-selected` | `color-mix(in srgb, var(--accent-primary) 15%, var(--bg-secondary))` | `#094771` | Ítem activo del sidebar, chip seleccionado, fila seleccionada |
-| `--text-primary` | `#1f2d3d` | `#cccccc` | Texto principal, valores |
-| `--text-secondary` | `#52606d` | `#9d9d9d` | Labels, texto de apoyo, celdas secundarias |
-| `--text-muted` | `#8a97a6` | `#6e6e6e` | Hints, placeholders, íconos inactivos, "—" |
-| `--text-figure` | `#2c3e50` | `#cccccc` | Cifras grandes de las tarjetas (`KpiCard`): más suaves que el texto, para que los dígitos grandes en negrita no pesen |
-| `--border-color` | `#d9e0e8` | `#3e3e42` | Borde estándar (tarjetas, inputs, tablas) |
-| `--border-light` | `#e8edf2` | `#2d2d30` | Divisores internos (header de tarjeta, filas, menús) |
-| `--accent-primary` | `#2f6fb0` | igual | Acción primaria, links, foco, ítem activo |
-| `--accent-hover` | `#255a8f` | igual | Hover del acento |
-| `--navbar-bg` | `#2c5478` | `#2d2d30` | Fondo del Navbar |
-| `--navbar-text` | `#eef2f8` | `#cccccc` | Texto/íconos del Navbar |
+| `--text-primary` | `#0f2347` | `#cccccc` | Texto principal, valores |
+| `--text-secondary` | `#42557a` | `#9d9d9d` | Labels, texto de apoyo, celdas secundarias |
+| `--text-muted` | `#8090ab` | `#6e6e6e` | Hints, placeholders, íconos inactivos, "—" |
+| `--text-figure` | `#1e355f` | `#cccccc` | Cifras grandes de las tarjetas (`KpiCard`): más suaves que el texto, para que los dígitos grandes en negrita no pesen |
+| `--border-color` | `#d0d9e8` | `#3e3e42` | Borde estándar (tarjetas, inputs, tablas) |
+| `--border-light` | `#e3e9f3` | `#2d2d30` | Divisores internos (header de tarjeta, filas, menús) |
+| `--accent-primary` | `#1d4fa8` | `#2f6fb0` | Acción primaria, links, foco, ítem activo |
+| `--accent-hover` | `#153d87` | `#255a8f` | Hover del acento |
+| `--navbar-bg` | `#0c3276` | `#2d2d30` | Fondo del Navbar |
+| `--navbar-text` | `#eaf0fb` | `#cccccc` | Texto/íconos del Navbar |
 
-Gama clara **"azul acero"** (decisión del dueño, 2026-11-27): los fondos, bordes y textos tiran
-al azul del Navbar en lugar de un gris puro; las cifras grandes de las tarjetas usan el gris
-pizarra anterior, más suave (`--text-figure`), porque en tamaño grande el texto principal se
-veía demasiado oscuro. Los valores de la tabla son los del
-portal.
+Gama clara **"cofacture"** (decisión del dueño, 2026-12-02): todos los colores salen del azul de
+la barra, `#0c3276`, el más oscuro; de ahí hacia abajo se aclaran hasta el fondo de la app. El
+acento es ese mismo azul un paso más claro, para que un botón no se confunda con la barra, y su
+hover vuelve hacia la barra. Los estados son un poco más oscuros y menos saturados, y el azul de
+información tira al cian para no confundir un aviso con una acción. El modo oscuro conserva su
+acento `#2f6fb0`. La gama anterior, **"azul acero"** (2026-11-27: barra `#2c5478`, acento
+`#2f6fb0`, fondo `#f4f6f9`, textos `#1f2d3d` / `#52606d` / `#8a97a6`, cifras `#2c3e50`, bordes
+`#d9e0e8` / `#e8edf2`, y los estados `#27ae60` / `#e74c3c` / `#f39c12` / `#3498db`), queda
+guardada para el futuro con `data-palette="steel"` en el `<html>`.
 
 **Back office: gama "grafito".** El back office pone `data-palette="graphite"` en su `<html>` y
 cambia estos tokens (solo en claro; los textos son los mismos del portal), para que el equipo
@@ -68,7 +72,7 @@ nunca lo confunda con el portal; su favicon también es grafito:
 Otras cuatro gamas (índigo profundo, azul eléctrico, verde azulado, violeta) están en la rama
 `try/favicon-brand` para cuando cada persona pueda elegir; ver `docs/design/brand-history/`.
 
-`--bg-selected` en claro se **deriva** del acento (15% acento sobre blanco = `#e0e9f3`): si el
+`--bg-selected` en claro se **deriva** del acento (15% acento sobre blanco = `#dde5f2`): si el
 proyecto destino cambia el acento, la selección lo sigue sola.
 
 Regla de profundidad: **input (`bg-primary`) más "hundido" que la tarjeta (`bg-secondary`) que lo
@@ -78,10 +82,10 @@ contiene**, y la tarjeta más clara que el fondo de la app (`bg-primary`).
 
 | Familia | Sólido | Hover | Fondo pastel (claro / oscuro) | Borde | Texto (claro / oscuro) |
 |---|---|---|---|---|---|
-| success | `#27ae60` | `#229954` | `#d4edda` / `#1b3a2a` | `#27ae60` | `#155724` / `#4ade80` |
-| danger | `#e74c3c` | `#c0392b` | `#fadbd8` / `#3a1f1d` | `#e74c3c` | `#c0392b` / `#f87171` |
-| warning | `#f39c12` | `#d68910` ★ | `#fef3cd` / `#3d2e00` | `#f39c12` ★ | `#7a5200` / `#fbbf24` |
-| info | `#3498db` | — | `#d1ecf1` / `#1c333d` | `#3498db` | `#0c5460` / `#7dd3fc` |
+| success | `#1f8a50` | `#187040` | `#dbf0e3` / `#1b3a2a` | `#1f8a50` | `#14593a` / `#4ade80` |
+| danger | `#c8372d` | `#a82c24` | `#f9dfdc` / `#3a1f1d` | `#c8372d` | `#a3271f` / `#f87171` |
+| warning | `#d4890c` | `#b37208` ★ | `#fcefd3` / `#3d2e00` | `#d4890c` ★ | `#774c00` / `#fbbf24` |
+| info | `#2b7bb5` | — | `#dceef8` / `#1c333d` | `#2b7bb5` | `#0f4f78` / `#7dd3fc` |
 
 Tokens: `--color-{familia}`, `--color-{familia}-hover`, `--color-{familia}-bg`,
 `--color-{familia}-border`, `--color-{familia}-text`. ★ = token nuevo de la unificación (no existía).
@@ -98,7 +102,7 @@ Lógica: el color dice **qué hace el documento sobre el saldo**.
 
 | Token | Claro | Oscuro | Documento | Por qué |
 |---|---|---|---|---|
-| `--doc-fe` | `var(--accent-primary)` (`#2f6fb0`) | igual | Factura Electrónica | Documento base: el color de la marca |
+| `--doc-fe` | `var(--accent-primary)` (`#1d4fa8`) | igual | Factura Electrónica | Documento base: el color de la marca |
 | `--doc-nc` | `#dc2626` (rojo) | `#f87171` | Nota Crédito | **Resta** al saldo |
 | `--doc-nd` | `#047857` (verde) | `#34d399` | Nota Débito | **Suma** al saldo |
 | `--doc-na` | `#c2410c` (naranja) | `#fb923c` | Nota de Ajuste | **Ajusta/anula** un Documento Soporte |

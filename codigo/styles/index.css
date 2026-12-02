@@ -6,54 +6,55 @@
  * hover:bg-(--bg-hover)… Nunca hex sueltos ni colores de Tailwind (red-500) en componentes.
  */
 :root {
-  /* Estructurales */
-  --bg-primary: #f4f6f9;
+  /* Estructurales. Gama "cofacture" (2026-12-02): todo sale del azul de la barra #0c3276. El
+     "azul acero" anterior queda como data-palette="steel". */
+  --bg-primary: #f2f5fa;
   --bg-secondary: #ffffff;
-  --bg-tertiary: #e9edf2;
-  --bg-hover: #e1e7ee;
+  --bg-tertiary: #e5ebf4;
+  --bg-hover: #dae2ef;
   --bg-selected: color-mix(in srgb, var(--accent-primary) 15%, var(--bg-secondary));
 
-  --text-primary: #1f2d3d;
-  --text-secondary: #52606d;
-  --text-muted: #8a97a6;
-  --text-figure: #2c3e50;
+  --text-primary: #0f2347;
+  --text-secondary: #42557a;
+  --text-muted: #8090ab;
+  --text-figure: #1e355f;
 
-  --border-color: #d9e0e8;
-  --border-light: #e8edf2;
+  --border-color: #d0d9e8;
+  --border-light: #e3e9f3;
 
-  --accent-primary: #2f6fb0;
-  --accent-hover: #255a8f;
+  --accent-primary: #1d4fa8;
+  --accent-hover: #153d87;
 
-  --navbar-bg: #2c5478;
-  --navbar-text: #eef2f8;
+  --navbar-bg: #0c3276;
+  --navbar-text: #eaf0fb;
   /* The brand mark (BrandLogo): a tile in the navbar's color, white ring and white C. */
-  --brand-mark: #2c5478;
+  --brand-mark: #0c3276;
   --brand-mark-ink: #ffffff;
   --brand-mark-ring: #ffffff;
 
   /* Semánticos */
-  --color-success: #27ae60;
-  --color-success-hover: #229954;
-  --color-success-bg: #d4edda;
-  --color-success-border: #27ae60;
-  --color-success-text: #155724;
+  --color-success: #1f8a50;
+  --color-success-hover: #187040;
+  --color-success-bg: #dbf0e3;
+  --color-success-border: #1f8a50;
+  --color-success-text: #14593a;
 
-  --color-danger: #e74c3c;
-  --color-danger-hover: #c0392b;
-  --color-danger-bg: #fadbd8;
-  --color-danger-border: #e74c3c;
-  --color-danger-text: #c0392b;
+  --color-danger: #c8372d;
+  --color-danger-hover: #a82c24;
+  --color-danger-bg: #f9dfdc;
+  --color-danger-border: #c8372d;
+  --color-danger-text: #a3271f;
 
-  --color-warning: #f39c12;
-  --color-warning-hover: #d68910;
-  --color-warning-bg: #fef3cd;
-  --color-warning-border: #f39c12;
-  --color-warning-text: #7a5200;
+  --color-warning: #d4890c;
+  --color-warning-hover: #b37208;
+  --color-warning-bg: #fcefd3;
+  --color-warning-border: #d4890c;
+  --color-warning-text: #774c00;
 
-  --color-info: #3498db;
-  --color-info-bg: #d1ecf1;
-  --color-info-border: #3498db;
-  --color-info-text: #0c5460;
+  --color-info: #2b7bb5;
+  --color-info-bg: #dceef8;
+  --color-info-border: #2b7bb5;
+  --color-info-text: #0f4f78;
 
   /* Identidad por tipo de documento (manual 01 §3.3). Lógica: FE = acento (documento base),
      NC = rojo (resta), ND = verde (suma), NA = naranja (ajuste), DS = violeta (otro circuito).
@@ -68,6 +69,43 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   /* Controles nativos (date picker, select, scrollbars) siguen el tema de la APP, no el del SO. */
   color-scheme: light;
+}
+
+/* "Azul acero", the light palette until 2026-12-02, kept for later. */
+:root[data-palette="steel"]:not([data-theme="dark"]) {
+  --bg-primary: #f4f6f9;
+  --bg-tertiary: #e9edf2;
+  --bg-hover: #e1e7ee;
+  --text-primary: #1f2d3d;
+  --text-secondary: #52606d;
+  --text-muted: #8a97a6;
+  --text-figure: #2c3e50;
+  --border-color: #d9e0e8;
+  --border-light: #e8edf2;
+  --accent-primary: #2f6fb0;
+  --accent-hover: #255a8f;
+  --navbar-bg: #2c5478;
+  --navbar-text: #eef2f8;
+  --brand-mark: #2c5478;
+  --color-success: #27ae60;
+  --color-success-hover: #229954;
+  --color-success-bg: #d4edda;
+  --color-success-border: #27ae60;
+  --color-success-text: #155724;
+  --color-danger: #e74c3c;
+  --color-danger-hover: #c0392b;
+  --color-danger-bg: #fadbd8;
+  --color-danger-border: #e74c3c;
+  --color-danger-text: #c0392b;
+  --color-warning: #f39c12;
+  --color-warning-hover: #d68910;
+  --color-warning-bg: #fef3cd;
+  --color-warning-border: #f39c12;
+  --color-warning-text: #7a5200;
+  --color-info: #3498db;
+  --color-info-bg: #d1ecf1;
+  --color-info-border: #3498db;
+  --color-info-text: #0c5460;
 }
 
 [data-theme="dark"] {
@@ -86,6 +124,9 @@
 
   --navbar-bg: #2d2d30;
   --navbar-text: #cccccc;
+  /* The dark theme keeps its blue: the light palette's deep accent does not read on dark grey. */
+  --accent-primary: #2f6fb0;
+  --accent-hover: #255a8f;
 
   --color-success-bg: #1b3a2a;
   --color-success-text: #4ade80;
